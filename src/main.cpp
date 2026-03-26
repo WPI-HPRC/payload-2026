@@ -216,7 +216,7 @@ void setup() {
 
     
     // NOTE: Run initialization on the first state
-    initStateData(&data);
+    // initStateData(&data);
     (*initFuncs[currentState])(&data);
     sensorsSetup();
     ctx.sdInitialized = initializeLogging(&ctx);
