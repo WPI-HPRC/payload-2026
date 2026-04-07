@@ -11,7 +11,9 @@ enum StateID {
     MAIN_DESCENT,
     RECOVERY,
     ABORT,
-    NUM_STATES
+    NUM_STATES,
+    LEFT,
+    FORWARD
 };
 
 struct StateData {
