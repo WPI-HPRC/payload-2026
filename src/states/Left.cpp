@@ -6,7 +6,7 @@
 #define PWM_OUTPUT 90
 
 
-void abortInit (StateData* data) {
+void leftInit (StateData* data) {
     Servo servo1 = Servo();
     Servo servo2 = Servo();
     servo1.attach(LEFT_MOTOR_PIN);

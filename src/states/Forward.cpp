@@ -1,11 +1,12 @@
 #include "../State.h"
 #include <Servo.h>
+#include "Context.h"
 
 #define LEFT_MOTOR_PIN 0   // placeholder
 #define RIGHT_MOTOR_PIN 1
 #define PWM_output 90 
 
-void abortInit (StateData* data) {
+void forwardInit (StateData* data) {
     Servo servo1 = Servo();
     Servo servo2 = Servo();
     servo1.attach(LEFT_MOTOR_PIN);
