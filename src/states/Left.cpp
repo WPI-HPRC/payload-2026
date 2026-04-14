@@ -1,5 +1,5 @@
 #include "../State.h"
-#include "Servo.h"
+#include <Servo.h> //or "Servo.h" ?
 
 #define LEFT_MOTOR_PIN 0
 #define RIGHT_MOTOR_PIN 1
@@ -23,5 +23,5 @@ StateID leftLoop (StateData *data, Context *ctx) {
     SerialUSB.print("Going Left");
     servo1.write(PWM_OUTPUT);
     servo2.write(PWM_OUTPUT);
-    return LEFT; // this is what code from last year was doing, may need to do more
+    return LEFT; 
 }
