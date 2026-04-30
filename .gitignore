@@ -1,5 +1,7 @@
 .pio
-compile_commands.json
-.cache/
-.vscode
 .idea
+compile_commands.json
+.cache
+.vscode*
+tools
+lib/telemetry-generated

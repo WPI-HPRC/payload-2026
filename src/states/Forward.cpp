@@ -1,23 +1,29 @@
 #include "../State.h"
+#include "States.h"
 #include <Servo.h>
+#include "Context.h"
 
-#define LEFT_MOTOR_PIN 0   // placeholder
-#define RIGHT_MOTOR_PIN 1
-#define PWM_output 90 
 
-void abortInit (StateData* data) {
-    Servo servo1 = Servo();
-    Servo servo2 = Servo();
-    servo1.attach(LEFT_MOTOR_PIN);
-    servo2.attach(RIGHT_MOTOR_PIN);
+void forwardInit (StateData* data) {
+    SerialUSB.print("Entering Driving Debug State");
+    data->left_motor.attach(LEFT_MOTOR_PIN);
+    data->right_motor.attach(RIGHT_MOTOR_PIN);
 }
 
 StateID ForwardLoop (StateData *data, Context *ctx) {
 
-    //Sets a PWM output
-    SerialUSB.print("Driving Forward");
-    servo1.write(PWM_output);
-    servo2.write(PWM_output);
+    float lin_vel = data->linear_vel;
+    float ang_vel = data->angular_vel;
 
-    return FORWARD; // does not exit state
+    float l_motor_vel = lin_vel - ang_vel;
+    float r_motor_vel = lin_vel + ang_vel;
+
+    float l_motor_pwm = (PWM_COEF * l_motor_vel) + PWM_OFFSET;
+    float r_motor_pwm = (PWM_COEF * r_motor_vel) + PWM_OFFSET;
+
+    //Set PWM outputs
+    data->left_motor.write(l_motor_pwm);
+    data->right_motor.write(r_motor_pwm);
+
+    return FORWARD; // always return for forward state
 }

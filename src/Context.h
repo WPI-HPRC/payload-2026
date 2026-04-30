@@ -1,31 +1,33 @@
 #pragma once
 
-#include <SdFat.h>
-#include "Sensors/ASM330.h"
-#include "Sensors/ICM20948.h"
-#include "Sensors/INA219.h"
-#include "Sensors/LSP22.h"
-#include "Sensors/MAX10S.h"
-#include "Servo.h"
-#include "SensorManager/SensorBase.h"
+#include <STM32SD.h>
+#include <Servo.h>
+#include "boilerplate/Sensors/Impl/ASM330.h"
+#include "boilerplate/Sensors/Impl/LIS2MDLTR.h"
+#include "boilerplate/Sensors/Impl/LIV3F.h"
+#include "boilerplate/Sensors/Impl/LPS22.h"
+#include "boilerplate/Sensors/Impl/LSM6.h"
+#include "boilerplate/qmekf-lib/include/split_mekf.h"
 
 struct ASM330Data;
 struct LPS22Data;
 struct ICMData;
 struct MAX10SData;
 struct INA219Data;
+struct Servo;
 
 struct Context {
     File logFile;
     File errorLogFile;
-    SdFs sd;
+    File fixedRateLogFile;
     bool sdInitialized;
+    bool ekfLooping;
 
-    ASM330 accel;
+    ASM330 asm330;
+    LSM6 lsm;
     LPS22 baro;
-    ICM20948 mag;
-    MAX10S gps;
-    INA219 curr;
+    LIS2MDL mag;
+    LIV3F gps;
     
-    Servo airBrakes;
+    SplitStateEstimator estimator;
 };
